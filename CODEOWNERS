@@ -1,0 +1,47 @@
+# Prismara Quest — Code Ownership Map
+#
+# Format follows GitHub/GitLab CODEOWNERS conventions. Replace the
+# placeholder handles below with real maintainer usernames/emails once the
+# repository is hosted on a platform that enforces this file.
+
+# Default owner for everything not matched below
+*                               @prismara-maintainers
+
+# Frontend application
+/apps/web/                      @prismara-frontend-team
+
+# Editorial content & SEO-critical surfaces (require extra review per
+# CONTRIBUTING.md's "preserve, don't redesign" principle)
+/apps/web/src/pages/PhilosophyPage.jsx   @prismara-editorial-lead
+/apps/web/src/pages/HomePage.jsx         @prismara-editorial-lead
+/apps/web/src/lib/structuredData.js      @prismara-editorial-lead @prismara-frontend-team
+/apps/web/src/components/SEOHead.jsx     @prismara-editorial-lead @prismara-frontend-team
+/apps/web/src/lib/translations.js        @prismara-editorial-lead
+
+# Music Library / Audio Player (preserve-critical systems)
+/apps/web/src/**/AudioPlayer*            @prismara-music-team
+/apps/web/src/**/MusicLibrary*           @prismara-music-team
+
+# Donation / Commerce
+/apps/web/src/**/Donation*                @prismara-commerce-team
+/apps/web/src/pages/CheckoutPage.jsx      @prismara-commerce-team
+/apps/web/src/pages/PaymentsPage.jsx      @prismara-commerce-team
+
+# Backend API
+/apps/api/                      @prismara-backend-team
+
+# PocketBase schema & hooks (schema changes require extra scrutiny —
+# migrations only, never runtime API mutation)
+/apps/pocketbase/pb_migrations/ @prismara-backend-team @prismara-data-lead
+/apps/pocketbase/pb_hooks/      @prismara-backend-team @prismara-data-lead
+
+# Deployment & infrastructure documentation
+/DEPLOYMENT.md                  @prismara-devops-lead
+/ARCHITECTURE.md                @prismara-devops-lead
+/SECURITY.md                    @prismara-devops-lead
+
+# Governance documents
+/README.md                      @prismara-maintainers
+/CONTRIBUTING.md                @prismara-maintainers
+/CHANGELOG.md                   @prismara-maintainers
+/LICENSE                        @prismara-maintainers

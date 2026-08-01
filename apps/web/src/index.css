@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm palette (light) - Sands, warm whites, amber */
+    --background: 40 33% 96%;
+    --foreground: 220 20% 15%;
+    --card: 40 33% 98%;
+    --card-foreground: 220 20% 15%;
+    --popover: 40 33% 98%;
+    --popover-foreground: 220 20% 15%;
+    
+    /* Golds / Ambers */
+    --primary: 38 40% 45%; 
+    --primary-foreground: 40 33% 98%;
+    
+    /* Ocean blues / Tropics */
+    --secondary: 210 25% 85%;
+    --secondary-foreground: 220 30% 20%;
+    
+    --muted: 40 20% 90%;
+    --muted-foreground: 220 15% 40%;
+    
+    --accent: 25 35% 88%;
+    --accent-foreground: 25 40% 20%;
+    
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 38 40% 45%;
+    --radius: 0.5rem;
+
+    /* Typography Tokens for Reflective Reading */
+    --font-size-h1: clamp(2.5rem, 5vw, 4.5rem);
+    --font-size-h2: clamp(2rem, 4vw, 3rem);
+    --font-size-body: clamp(1rem, 1.5vw, 1.125rem);
+    --font-size-small: clamp(0.875rem, 1vw, 1rem);
+    
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.85;
+    
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-normal: 0.01em;
+    --letter-spacing-wide: 0.05em;
+
+    /* Payment System Tokens */
+    --payment-primary: 210 40% 45%;
+    --payment-primary-foreground: 0 0% 100%;
+    --payment-manual: 38 40% 45%;
+    --payment-manual-foreground: 40 33% 98%;
+    --payment-success: 142 50% 40%;
+    --payment-success-foreground: 0 0% 100%;
+    --payment-pending: 38 40% 45%;
+    --payment-pending-foreground: 40 33% 98%;
+    --payment-failed: 0 70% 50%;
+    --payment-failed-foreground: 0 0% 100%;
+
+    --touch-target: 44px;
+    --qr-size-mobile: 200px;
+    --qr-size-desktop: 300px;
+    --modal-max-width: 500px;
+  }
+
+  .dark {
+    /* Deep ocean / Tropical night */
+    --background: 220 30% 8%;
+    --foreground: 40 20% 92%;
+    --card: 220 25% 10%;
+    --card-foreground: 40 20% 92%;
+    --popover: 220 25% 10%;
+    --popover-foreground: 40 20% 92%;
+    
+    /* Warm gold glow in the dark */
+    --primary: 40 60% 60%;
+    --primary-foreground: 220 30% 8%;
+    
+    --secondary: 220 25% 16%;
+    --secondary-foreground: 40 20% 92%;
+    
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 15% 65%;
+    
+    --accent: 215 30% 14%;
+    --accent-foreground: 40 30% 90%;
+    
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 40 60% 60%;
+
+    /* Payment System Tokens */
+    --payment-primary: 210 60% 60%;
+    --payment-primary-foreground: 220 30% 8%;
+    --payment-manual: 40 60% 60%;
+    --payment-manual-foreground: 220 30% 8%;
+    --payment-success: 142 60% 45%;
+    --payment-success-foreground: 0 0% 100%;
+    --payment-pending: 40 60% 60%;
+    --payment-pending-foreground: 220 30% 8%;
+    --payment-failed: 0 70% 60%;
+    --payment-failed-foreground: 0 0% 100%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'DM Sans', 'Noto Sans', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans Devanagari', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    line-height: var(--line-height-relaxed);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Playfair Display', 'Noto Sans', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans Devanagari', 'Noto Sans Arabic', serif;
+    letter-spacing: var(--letter-spacing-tight);
+    line-height: var(--line-height-tight);
+  }
+  
+  p {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-relaxed);
+  }
+}
+
+@layer components {
+  .player-action-group {
+    @apply flex items-center gap-1.5 sm:gap-3;
+  }
+
+  .player-action-btn {
+    @apply flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-95 min-w-[44px] min-h-[44px] sm:min-w-fit sm:min-h-fit shadow-sm hover:shadow-md;
+  }
+
+  .player-action-btn-primary {
+    @apply bg-primary text-primary-foreground hover:brightness-110;
+  }
+
+  .player-action-btn-secondary {
+    @apply bg-secondary/80 text-secondary-foreground hover:bg-secondary border border-border/50 backdrop-blur-sm;
+  }
+  
+  .unified-heart-btn {
+    @apply touch-target transition-all duration-300 active:scale-95 flex items-center justify-center;
+  }
+  
+  .unified-heart-btn.player-variant {
+    @apply rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground sm:px-4 gap-1.5 shadow-sm;
+  }
+  
+  .unified-heart-btn.outline-variant {
+    @apply rounded-full px-4 font-medium text-xs sm:text-sm border-primary/20 hover:border-primary/50 hover:bg-primary/5 text-primary;
+  }
+  
+  .unified-heart-btn.default-variant {
+    @apply rounded-full px-6 font-medium shadow-sm hover:shadow-md bg-primary text-primary-foreground hover:brightness-110;
+  }
+  
+  .unified-heart-btn.icon-only-variant {
+    @apply rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground p-2 shadow-sm;
+  }
+
+  .mobile-slide-modal {
+    @apply fixed bottom-0 top-auto translate-y-0 sm:bottom-auto sm:top-[50%] sm:-translate-y-1/2 w-full m-0 rounded-b-none rounded-t-2xl sm:rounded-2xl data-[state=open]:slide-in-from-bottom-full sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=open]:zoom-in-95 pb-8 sm:pb-6;
+  }
+
+  .album-artwork-container {
+    @apply relative overflow-hidden;
+  }
+
+  .album-buy-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none flex flex-col justify-end p-3 opacity-100 transition-opacity duration-300 z-20;
+  }
+
+  @media (min-width: 640px) {
+    .album-artwork-container .album-buy-overlay {
+      @apply opacity-0;
+    }
+    .album-artwork-container:hover .album-buy-overlay {
+      @apply opacity-100;
+    }
+  }
+}
+
+@layer utilities {
+  .touch-target {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-container {
+    width: var(--qr-size-mobile);
+    height: var(--qr-size-mobile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .qr-container > svg,
+  .qr-container > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (min-width: 640px) {
+    .qr-container {
+      width: var(--qr-size-desktop);
+      height: var(--qr-size-desktop);
+    }
+  }
+
+  .mobile-modal-content {
+    width: 100%;
+    max-width: 95vw;
+    max-height: 90vh;
+    border-radius: 1rem;
+    margin: auto;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-modal-content {
+      max-width: var(--modal-max-width);
+      max-height: 85vh;
+    }
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsla(var(--primary) / 0.3);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsla(var(--primary) / 0.6);
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Philosophy Atmospheric Scoped Styles */
+  .philosophy-atmospheric {
+    --philosophy-dark-navy: 222 47% 11%;
+    --philosophy-charcoal: 215 19% 13%;
+    --philosophy-midnight-blue: 226 58% 14%;
+    --philosophy-accent-gold: 43 74% 49%;
+    --philosophy-accent-silver: 210 14% 71%;
+    --philosophy-accent-pale-blue: 214 32% 91%;
+  }
+
+  .philosophy-breathing {
+    animation: breathing-gradient 10s ease-in-out infinite alternate;
+  }
+
+  .philosophy-floating {
+    animation: ambient-float 18s ease-in-out infinite alternate;
+  }
+
+  .philosophy-fade-in {
+    opacity: 0;
+    animation: fade-in-stagger 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .philosophy-reveal {
+    opacity: 0;
+    animation: cinematic-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Settling entry — breathing, not animation.
+     Opacity resolves ~98% → 100%; positional shift almost imperceptible (3px).
+     Easing decays like the last vibration of a piano string fading into silence. */
+  .philosophy-settling {
+    opacity: 0.98;
+    animation: philosophy-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes philosophy-settle {
+    0% {
+      opacity: 0.98;
+      transform: translateY(3px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .philosophy-delay-1 { animation-delay: 0.1s; }
+  .philosophy-delay-2 { animation-delay: 0.2s; }
+  .philosophy-delay-3 { animation-delay: 0.3s; }
+  .philosophy-delay-4 { animation-delay: 0.4s; }
+  .philosophy-delay-5 { animation-delay: 0.5s; }
+
+  @keyframes breathing-gradient {
+    0% { opacity: 0.4; transform: scale(1); }
+    100% { opacity: 0.7; transform: scale(1.05); }
+  }
+
+  @keyframes ambient-float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(2%, 3%) rotate(2deg); }
+    100% { transform: translate(-2%, 1%) rotate(-1deg); }
+  }
+
+  @keyframes fade-in-stagger {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes cinematic-reveal {
+    from { opacity: 0; filter: blur(8px); transform: scale(0.98); }
+    to { opacity: 1; filter: blur(0); transform: scale(1); }
+  }
+
+  /* Mobile Optimizations for Philosophy Animations */
+  @media (max-width: 768px) {
+    .philosophy-breathing {
+      animation-duration: 14s;
+    }
+    .philosophy-floating {
+      animation-duration: 24s;
+      transform: none !important; /* Reduce complexity on mobile */
+    }
+  }
+
+  /* Accessibility: Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .philosophy-breathing,
+    .philosophy-floating,
+    .philosophy-fade-in,
+    .philosophy-reveal,
+    .philosophy-settling {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+}

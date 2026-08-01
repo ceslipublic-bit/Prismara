@@ -1,0 +1,20 @@
+Copyright (c) 2026 Prismara Quest
+
+All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+proprietary property of the Prismara Quest project owner(s). Unless a
+separate written agreement states otherwise:
+
+1. No permission is granted to copy, modify, merge, publish, distribute,
+   sublicense, or sell copies of the Software, in whole or in part.
+2. The Software is provided "AS IS", without warranty of any kind, express
+   or implied, including but not limited to the warranties of
+   merchantability, fitness for a particular purpose, and noninfringement.
+3. In no event shall the authors or copyright holders be liable for any
+   claim, damages, or other liability arising from the Software or its use.
+
+If Prismara Quest is intended to be released under an open-source license
+(e.g. MIT, Apache-2.0), replace this file with the chosen license text and
+update `package.json` metadata and `README.md` accordingly. This placeholder
+establishes clear ownership until that decision is made.

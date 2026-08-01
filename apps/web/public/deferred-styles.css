@@ -1,0 +1,43 @@
+/* Deferred decorative styles loaded after initial render */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.light-through-leaves {
+  background: radial-gradient(circle at 50% 0%, hsla(45, 95%, 60%, 0.04) 0%, transparent 60%),
+              radial-gradient(circle at 100% 50%, hsla(180, 75%, 50%, 0.03) 0%, transparent 60%),
+              radial-gradient(circle at 0% 100%, hsla(270, 70%, 65%, 0.03) 0%, transparent 60%);
+}
+
+.scattered-accent {
+  object-fit: contain;
+  mix-blend-mode: screen;
+  transition: all 700ms ease-out;
+  filter: drop-shadow(0 0 25px var(--accent-color, hsla(45, 95%, 60%, 0.5)));
+}
+
+.scattered-accent:hover {
+  filter: drop-shadow(0 0 45px var(--accent-color, hsla(45, 95%, 60%, 0.7))) brightness(1.3);
+  transform: scale(1.05);
+}
+
+@keyframes float-organic {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+  100% { transform: translateY(8px) rotate(-1.5deg); }
+}
+
+.organic-float {
+  animation: float-organic 12s ease-in-out infinite alternate;
+}
+
+.organic-float-delayed {
+  animation: float-organic 14s ease-in-out infinite alternate-reverse;
+  animation-delay: 3s;
+}
